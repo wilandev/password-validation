@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: auto;
+  background-image: url('./imgs/Background-1.webp');
+  backdrop-filter: blur(5px) brightness(80%);
+  color: white;
+  font-family: "Open Sans", sans-serif;
+  font-display: swap;
+}
+
+main {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .container {
+    width: 500px;
+    height: auto;
+
+    form {
+      width: 100%;
+      height: auto;
+      padding: 35px;
+      border-radius: 10px;
+      border: 1px solid black;
+      box-shadow: 5px 10px 35px rgba(0, 0, 0, 0.1);
+      background-color: rgb(0, 1, 51);
+      backdrop-filter: url('./imgs/Background-1.webp') blur(5px) brightness(80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 20px;
+
+      &>h2,
+      &>.input-containers {
+        width: 100%;
+        height: auto;
+      }
+
+      &>h2 {
+        text-align: center;
+      }
+
+      .input-containers {
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+        row-gap: 10px;
+
+        .input-container {
+          width: 100%;
+          height: auto;
+
+          .input-row {
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            row-gap: 5px;
+            opacity: 1;
+            transition: all .3s;
+
+            &.hidden {
+              display: none;
+              opacity: 0;
+            }
+
+            .input-content {
+              width: 100%;
+              height: auto;
+              display: flex;
+              align-items: top;
+
+              input {
+                width: 100%;
+                height: 40px;
+                border-radius: 10px;
+                border: none;
+                border-bottom: 1px solid #dddddd;
+                background-color: transparent;
+                transition: all .3s;
+                outline: none;
+                padding-inline: 4px;
+                margin-right: 10px;
+                color: #ccc;
+                font-size: 1.3rem;
+                text-align: center;
+
+                &:hover,
+                &:focus {
+                  background-color: rgba(255, 255, 255, 0.6);
+                  color: white;
+
+                  &::placeholder{
+                    color: black;
+                  }
+                }
+
+                &::-ms-reveal,
+                &::-ms-clear {
+                  display: none;
+                }
+
+                &::placeholder {
+                  color: #ddd;
+                  font-size: 1rem;
+                }
+              }
+
+              button {
+                width: 40px;
+                height: 40px;
+                background: transparent;
+                border: none;
+                border-radius: 50%;
+                background-color: transparent;
+                transition: all .3s;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                outline: none;
+                color: rgb(255, 255, 255);
+
+                &>i {
+                  font-size: 1.3rem;
+                }
+
+                &:hover {
+                  background-color: rgb(255, 255, 255);
+                  color: rgb(0, 0, 0);
+                }
+
+              }
+            }
+
+            .input-message {
+              width: 100%;
+              height: auto;
+              color: white;
+              padding: 2px;
+              border-radius: 4px;
+              padding-inline: 4px;
+              transition: all .3s;
+              opacity: 0;
+
+              &.is-invalid {
+                background-color: brown;
+                opacity: 1;
+              }
+
+              &.is-valid {
+                opacity: 1;
+                background-color: limegreen;
+              }
+            }
+          }
+
+          .list {
+            width: 100%;
+            height: auto;
+            margin-top: 20px;
+
+            ul {
+              list-style: none;
+              padding-left: 10px;
+              display: flex;
+              flex-direction: column;
+              row-gap: 10px;
+
+              li {
+                width: 100%;
+                height: auto;
+                display: flex;
+
+                i {
+                  color: transparent;
+                  padding: 4px 4px;
+                  border-radius: 50%;
+                  transition: all .3s;
+
+                  &:hover {
+                    transform: scale(1.4);
+                  }
+
+                  @media screen and (max-width: 539px) {
+                    font-size: 0.8rem;
+                  }
+                }
+
+                &.is-invalid {
+                  i {
+                    color: rgb(219, 0, 0);
+                  }
+                }
+
+                &.is-valid {
+                  i {
+                    color: rgb(0, 219, 0);
+                  }
+                }
+
+                p {
+                  width: 100%;
+                  height: auto;
+                  color: #dddddd;
+                  font-size: 0.9rem;
+                  margin-left: 10px;
+                  transition: all .3s;
+                  text-decoration: underline transparent;
+
+                  &:hover {
+                    text-decoration-color: #ffffff;
+                  }
+
+                  @media screen and (max-width: 539px) {
+                    font-size: 0.8rem;
+                    margin-left: 5px;
+                  }
+                }
+              }
+            }
+
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 539px) {
+      width: 90%;
+    }
+  }
+}
+
+#submit-button {
+  width: 50%;
+  height: 40px;
+  margin-top: 30px;
+  background-color: transparent;
+  color: #ccc;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: all .3s;
+  box-shadow: 5px 10px 20px 0px rgba(255, 255, 255, 0.0);
+
+  &.hidden {
+    opacity: 0;
+    display: none;
+  }
+
+  &.visible {
+    opacity: 1;
+    display: block;
+  }
+
+  &:hover,
+  &:focus {
+    background-color: #ffffff;
+    color: #060058;
+  }
+}

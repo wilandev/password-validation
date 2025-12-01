@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="imgs/favicon.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+  <title>New PassWord</title>
+</head>
+
+<body>
+  <main>
+    <div class="container">
+      <form method="post" onsubmit="return verifyPasswordStrength()">
+        <h2>Create a password</h2>
+
+        <div class="input-containers">
+
+          <div class="input-container">
+            <div class="input-row">
+              <div class="input-content">
+                <input type="password" name="password" id="password" placeholder="Type your password" autocomplete="off">
+                <button type="button" id="show-password" tabindex="-1">
+                  <i class="fa-solid fa-eye"></i>
+                  <!-- <i class="fa-regular fa-eye-slash"></i> -->
+                </button>
+              </div>
+              <small class="input-message" id="input-message">
+                &nbsp;
+              </small>
+            </div>
+            <div class="list">
+              <ul id="messages">
+                <li class="is-invalid">
+                  <i class="fa-solid fa-lock-open"></i>
+                  <p>At least a lowercase letter</p>
+                </li>
+                <li class="is-invalid">
+                  <i class="fa-solid fa-lock-open"></i>
+                  <p>At least a uppercase letter</p>
+                </li>
+                <li class="is-invalid">
+                  <i class="fa-solid fa-lock-open"></i>
+                  <p>At least a number from 0 to 9</p>
+                </li>
+                <li class="is-invalid">
+                  <i class="fa-solid fa-lock-open"></i>
+                  <p>At least a especial character ex: <strong>*()&%$#@!_-</strong></p>
+                </li>
+                <li class="is-invalid">
+                  <i class="fa-solid fa-lock-open"></i>
+                  <p>At leas 8 characters</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="input-container">
+            <div class="input-row hidden" id="confirm-password-row">
+              <div class="input-content">
+                <input type="password" name="confirm_password" id="confirm-password" placeholder="Confirm the password" autocomplete="off">
+              </div>
+              <small class="input-message" id="input-confirm-message">
+                &nbsp;
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-button" class="hidden">
+          Done
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
